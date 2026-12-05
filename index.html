@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lgcr-attack — Simulacion de adversario · Plataforma Legacy</title>
+<meta name="description" content="Motor de pentest y simulacion de adversario autonomo (objetivo -> estrategia -> tecnica, con replay), guiado por un consejo multi-perspectiva. Deliberacion asesora, reglas de enfrentamiento y cruce con la deteccion del SOC. Operable por IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['"Plus Jakarta Sans"','Inter','sans-serif'] },
+  } }
+}
+</script>
+<style>
+  :root{ --a: #FF4D6E; --a2: #d6324f; --ink: #1a060c; }
+  html{scroll-behavior:smooth}
+  body{background:#05060f;color:#d9e6fb}
+  .display{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .glow{background:radial-gradient(1100px 520px at 72% -8%, color-mix(in srgb, var(--a) 16%, transparent), transparent 60%)}
+  .accent{color:var(--a)}
+  .btn-a{background:linear-gradient(180deg,var(--a),var(--a2));color:var(--ink)}
+  .dash{box-shadow:0 30px 80px -30px #000, 0 0 0 1px rgba(255,255,255,.04)}
+  .dial{background:conic-gradient(var(--a) calc(var(--p)*1%), rgba(255,255,255,.07) 0)}
+</style>
+</head>
+<body class="font-sans antialiased">
+
+<!-- Barra de suite -->
+<div class="border-b border-white/10 bg-black/40 text-[12px]">
+  <div class="max-w-6xl mx-auto px-5 h-9 flex items-center justify-between text-slate-400">
+    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[color:var(--a)]"></span>
+      <strong class="text-slate-200 font-semibold">Legacy</strong> · Plataforma de Gobernanza y Defensa</span>
+    <nav class="hidden sm:flex items-center gap-4"><a href="https://arl3t.github.io/arl3tliz-web/" class="hover:text-white transition ">arl3tLiz</a><a href="https://arl3t.github.io/web2/" class="hover:text-white transition ">LegacyHunt</a><a href="https://arl3t.github.io/web3/" class="hover:text-white transition ">GAMR</a><a href="https://arl3t.github.io/web4/" class="hover:text-white transition text-white font-semibold">lgcr-attack</a></nav>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-20 backdrop-blur bg-[#05060f]/80 border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5 font-extrabold display tracking-tight">
+      <span class="accent"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+      <span>lgcr<span class="accent">-attack</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+      <a href="#capacidades" class="hover:text-white transition">Capacidades</a>
+      <a href="#confianza" class="hover:text-white transition">Confianza</a>
+      <a href="#ecosistema" class="hover:text-white transition">Ecosistema</a>
+    </nav>
+    <a href="#ecosistema" class="btn-a text-sm font-bold px-4 py-2 rounded-lg">Ver la plataforma</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="glow">
+    <div class="max-w-6xl mx-auto px-5 pt-16 pb-14 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-block mono text-[11px] tracking-[.14em] uppercase accent border border-white/15 rounded-full px-3 py-1.5 mb-6">Ofensiva · pentest autonomo operable por IA</span>
+        <h1 class="display text-4xl sm:text-5xl font-extrabold leading-[1.05] tracking-tight">Ataca para probar<br><span class="accent">— antes que el adversario.</span></h1>
+        <p class="text-slate-300/90 text-lg mt-5 max-w-xl leading-relaxed">Motor de pentest y simulacion de adversario autonomo (objetivo -> estrategia -> tecnica, con replay), guiado por un consejo multi-perspectiva. Deliberacion asesora, reglas de enfrentamiento y cruce con la deteccion del SOC. Operable por IA.</p>
+        <div class="flex flex-wrap gap-3 mt-7">
+          <a href="#capacidades" class="btn-a font-bold px-5 py-3 rounded-xl">Explorar capacidades</a>
+          <a href="#ecosistema" class="font-semibold px-5 py-3 rounded-xl border border-white/15 hover:border-[color:var(--a)]/60 transition">Como encaja</a>
+        </div>
+      </div>
+      <!-- Mockup dashboard -->
+      <div class="dash rounded-2xl border border-white/10 bg-[#0a1120] overflow-hidden">
+        <div class="flex items-center gap-2 px-4 h-10 border-b border-white/10 bg-white/[.02]">
+          <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span><span class="w-2.5 h-2.5 rounded-full bg-white/15"></span><span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+          <span class="ml-2 mono text-[11px] text-slate-400">lgcr-attack · campana</span>
+        </div>
+        <div class="p-4 space-y-4">
+          <div class="grid grid-cols-3 gap-3"><div class="rounded-xl bg-white/[.03] border border-white/10 p-3"><div class="text-[11px] uppercase tracking-wider text-slate-400">Objetivos</div><div class="text-2xl font-bold text-white mt-1">14</div></div><div class="rounded-xl bg-white/[.03] border border-white/10 p-3"><div class="text-[11px] uppercase tracking-wider text-slate-400">Tecnicas</div><div class="text-2xl font-bold text-white mt-1">63</div></div><div class="rounded-xl bg-white/[.03] border border-white/10 p-3"><div class="text-[11px] uppercase tracking-wider text-slate-400">Hallazgos</div><div class="text-2xl font-bold text-white mt-1">9</div></div></div>
+          <div class="flex gap-4 items-center rounded-xl bg-white/[.03] border border-white/10 p-4">
+            <div class="dial w-20 h-20 rounded-full grid place-items-center shrink-0" style="--p:72">
+              <div class="w-14 h-14 rounded-full bg-[#0a1120] grid place-items-center">
+                <span class="display font-extrabold text-white text-lg">71%</span>
+              </div>
+            </div>
+            <div class="text-sm text-slate-400">cobertura MITRE<div class="flex gap-4 mt-3 text-xs"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#FF4D6E;box-shadow:0 0 8px #FF4D6E"></span><span class="text-slate-300">RoE aprobado</span></div><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#FF4D6E;box-shadow:0 0 8px #FF4D6E"></span><span class="text-slate-300">Deconfliction</span></div><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:#FFB74D;box-shadow:0 0 8px #FFB74D"></span><span class="text-slate-300">Detectado por SOC</span></div></div></div>
+          </div>
+          <div>
+            <div class="mono text-[10px] uppercase tracking-wider text-slate-500 mb-2">Flujo de trabajo</div>
+            <div class="flex gap-3"><div class="flex-1"><div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Recon</div><div class="space-y-1"><div class="h-5 rounded bg-white/[.05] border border-white/10"></div><div class="h-5 rounded bg-white/[.05] border border-white/10"></div><div class="h-5 rounded bg-white/[.05] border border-white/10"></div></div></div><div class="flex-1"><div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Explotacion</div><div class="space-y-1"><div class="h-5 rounded bg-white/[.05] border border-white/10"></div><div class="h-5 rounded bg-white/[.05] border border-white/10"></div></div></div><div class="flex-1"><div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Reporte</div><div class="space-y-1"><div class="h-5 rounded bg-white/[.05] border border-white/10"></div><div class="h-5 rounded bg-white/[.05] border border-white/10"></div><div class="h-5 rounded bg-white/[.05] border border-white/10"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capacidades -->
+  <section id="capacidades" class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 py-16">
+      <p class="mono text-[11px] tracking-[.14em] uppercase accent">Capacidades</p>
+      <h2 class="display text-3xl sm:text-4xl font-extrabold mt-2 tracking-tight">Todo lo que lgcr-attack hace por vos</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8"><article class="group rounded-2xl bg-gradient-to-b from-white/[.04] to-transparent border border-white/10 p-5 hover:border-[color:var(--a)]/50 transition"><div class="w-11 h-11 rounded-xl grid place-items-center mb-3 text-[color:var(--a)] bg-[color:var(--a)]/10 border border-[color:var(--a)]/20"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><h3 class="font-semibold text-white text-[15px]">Motor autonomo</h3><p class="text-slate-400 text-sm mt-1.5 leading-relaxed">Cadena objetivo, estrategia, tecnica con replay; SDK y registro de tecnicas.</p></article><article class="group rounded-2xl bg-gradient-to-b from-white/[.04] to-transparent border border-white/10 p-5 hover:border-[color:var(--a)]/50 transition"><div class="w-11 h-11 rounded-xl grid place-items-center mb-3 text-[color:var(--a)] bg-[color:var(--a)]/10 border border-[color:var(--a)]/20"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-1 5 3 3 0 0 0 2 4 3 3 0 0 0 5 1V4a3 3 0 0 0-3-1zM15 3a3 3 0 0 1 3 3 3 3 0 0 1 1 5 3 3 0 0 1-2 4 3 3 0 0 1-5 1"/></svg></div><h3 class="font-semibold text-white text-[15px]">Consejo asesor</h3><p class="text-slate-400 text-sm mt-1.5 leading-relaxed">Deliberacion multi-perspectiva que asesora el triaje y las reglas de enfrentamiento.</p></article><article class="group rounded-2xl bg-gradient-to-b from-white/[.04] to-transparent border border-white/10 p-5 hover:border-[color:var(--a)]/50 transition"><div class="w-11 h-11 rounded-xl grid place-items-center mb-3 text-[color:var(--a)] bg-[color:var(--a)]/10 border border-[color:var(--a)]/20"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 9 8 10 4.6-1 8-5 8-10V6l-8-4Z"/></svg></div><h3 class="font-semibold text-white text-[15px]">Reglas de enfrentamiento</h3><p class="text-slate-400 text-sm mt-1.5 leading-relaxed">RoE como compuerta: alcance y limites antes de cada corrida, con autorizacion.</p></article><article class="group rounded-2xl bg-gradient-to-b from-white/[.04] to-transparent border border-white/10 p-5 hover:border-[color:var(--a)]/50 transition"><div class="w-11 h-11 rounded-xl grid place-items-center mb-3 text-[color:var(--a)] bg-[color:var(--a)]/10 border border-[color:var(--a)]/20"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3 class="font-semibold text-white text-[15px]">Tecnicas MITRE</h3><p class="text-slate-400 text-sm mt-1.5 leading-relaxed">Ejecucion mapeada a ATT&CK, con cobertura medible por campana.</p></article><article class="group rounded-2xl bg-gradient-to-b from-white/[.04] to-transparent border border-white/10 p-5 hover:border-[color:var(--a)]/50 transition"><div class="w-11 h-11 rounded-xl grid place-items-center mb-3 text-[color:var(--a)] bg-[color:var(--a)]/10 border border-[color:var(--a)]/20"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11 15.8 7M8.2 13l7.6 4"/></svg></div><h3 class="font-semibold text-white text-[15px]">Cruce con el SOC</h3><p class="text-slate-400 text-sm mt-1.5 leading-relaxed">Mide que tecnicas detecto LegacyHunt: valida la deteccion de punta a punta.</p></article><article class="group rounded-2xl bg-gradient-to-b from-white/[.04] to-transparent border border-white/10 p-5 hover:border-[color:var(--a)]/50 transition"><div class="w-11 h-11 rounded-xl grid place-items-center mb-3 text-[color:var(--a)] bg-[color:var(--a)]/10 border border-[color:var(--a)]/20"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-6 3 4 5-7"/></svg></div><h3 class="font-semibold text-white text-[15px]">Informe de pentest</h3><p class="text-slate-400 text-sm mt-1.5 leading-relaxed">Informe vigente, SLA de remediacion y retest, apto para evidencia en GAMR.</p></article></div>
+    </div>
+  </section>
+
+  <!-- Confianza -->
+  <section id="confianza" class="border-t border-white/10 bg-white/[.015]">
+    <div class="max-w-6xl mx-auto px-5 py-16 grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="mono text-[11px] tracking-[.14em] uppercase accent">Confianza</p>
+        <h2 class="display text-3xl sm:text-4xl font-extrabold mt-2 tracking-tight">Hecho para rendir cuentas</h2>
+        <blockquote class="text-xl text-slate-200 mt-5 leading-relaxed border-l-2 pl-4" style="border-color:var(--a)">Probar la defensa es atacarla primero, con reglas y con registro.</blockquote>
+        <p class="text-slate-400 mt-5 leading-relaxed">Legacy Roots S.A. opera con <strong class="text-slate-200">certificacion ISO/IEC 27001 vigente</strong>. Cada producto se despliega dedicado por cliente, con los datos en su propia infraestructura y sin telemetria al proveedor.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-white/10 bg-white/[.03] p-5"><div class="display text-3xl font-extrabold accent">ISO 27001</div><div class="text-sm text-slate-400 mt-1">Certificacion vigente</div></div>
+        <div class="rounded-2xl border border-white/10 bg-white/[.03] p-5"><div class="display text-3xl font-extrabold accent">Pull-only</div><div class="text-sm text-slate-400 mt-1">El host conserva la ultima palabra</div></div>
+        <div class="rounded-2xl border border-white/10 bg-white/[.03] p-5"><div class="display text-3xl font-extrabold accent">On-prem</div><div class="text-sm text-slate-400 mt-1">Datos en tu infraestructura</div></div>
+        <div class="rounded-2xl border border-white/10 bg-white/[.03] p-5"><div class="display text-3xl font-extrabold accent">MCP</div><div class="text-sm text-slate-400 mt-1">Operable por IA, humano en el lazo</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ecosistema -->
+  <section id="ecosistema" class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 py-16">
+      <p class="mono text-[11px] tracking-[.14em] uppercase accent">Ecosistema</p>
+      <h2 class="display text-3xl sm:text-4xl font-extrabold mt-2 tracking-tight">Sensor → SOC → Gobierno</h2>
+      <p class="text-slate-400 mt-3 max-w-2xl">Cuatro piezas, un flujo: detectar en el borde, correlacionar en el centro, probar con adversario y gobernar de forma continua. Cada una es util sola; juntas cierran el ciclo.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8"><a href="https://arl3t.github.io/arl3tliz-web/" class="flex items-center gap-3 rounded-xl border p-4 transition border-white/10 hover:border-white/25 bg-white/[.02]"><span class="w-9 h-9 rounded-lg grid place-items-center shrink-0" style="color:#7CFF4D;background:#7CFF4D1a;border:1px solid #7CFF4D33"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 9 8 10 4.6-1 8-5 8-10V6l-8-4Z"/></svg></span><span><span class="block font-semibold text-white text-sm">arl3tLiz</span><span class="block text-xs text-slate-400">Sensor de endpoint (EDR)</span></span></a><a href="https://arl3t.github.io/web2/" class="flex items-center gap-3 rounded-xl border p-4 transition border-white/10 hover:border-white/25 bg-white/[.02]"><span class="w-9 h-9 rounded-lg grid place-items-center shrink-0" style="color:#14E9C8;background:#14E9C81a;border:1px solid #14E9C833"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 9 8 10 4.6-1 8-5 8-10V6l-8-4Z"/></svg></span><span><span class="block font-semibold text-white text-sm">LegacyHunt</span><span class="block text-xs text-slate-400">Plataforma XDR / SOC</span></span></a><a href="https://arl3t.github.io/web3/" class="flex items-center gap-3 rounded-xl border p-4 transition border-white/10 hover:border-white/25 bg-white/[.02]"><span class="w-9 h-9 rounded-lg grid place-items-center shrink-0" style="color:#FFB74D;background:#FFB74D1a;border:1px solid #FFB74D33"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 9 8 10 4.6-1 8-5 8-10V6l-8-4Z"/></svg></span><span><span class="block font-semibold text-white text-sm">GAMR</span><span class="block text-xs text-slate-400">Gobierno, riesgo y cumplimiento</span></span></a><a href="https://arl3t.github.io/web4/" class="flex items-center gap-3 rounded-xl border p-4 transition border-[color:var(--a)]/40 bg-[color:var(--a)]/[.06]"><span class="w-9 h-9 rounded-lg grid place-items-center shrink-0" style="color:#FF4D6E;background:#FF4D6E1a;border:1px solid #FF4D6E33"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 9 8 10 4.6-1 8-5 8-10V6l-8-4Z"/></svg></span><span><span class="block font-semibold text-white text-sm">lgcr-attack · aqui</span><span class="block text-xs text-slate-400">Simulacion de adversario</span></span></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-white/10">
+  <div class="max-w-6xl mx-auto px-5 py-12 grid sm:grid-cols-3 gap-8">
+    <div>
+      <div class="flex items-center gap-2.5 font-extrabold display">
+        <span class="accent"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+        lgcr<span class="accent">-attack</span>
+      </div>
+      <p class="text-sm text-slate-500 mt-3 leading-relaxed">Simulacion de adversario de la plataforma Legacy, de Legacy Roots S.A.</p>
+    </div>
+    <div>
+      <div class="text-sm font-semibold text-slate-200">Enlaces</div>
+      <ul class="mt-3 space-y-2 text-sm text-slate-400">
+        <li><a href="#capacidades" class="hover:text-white">Capacidades</a></li>
+        <li><a href="#confianza" class="hover:text-white">Confianza</a></li>
+        <li><a href="#ecosistema" class="hover:text-white">Ecosistema</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="text-sm font-semibold text-slate-200">Plataforma</div>
+      <ul class="mt-3 space-y-2 text-sm text-slate-400">
+        <li><a href="https://arl3t.github.io/arl3tliz-web/" class="hover:text-white">arl3tLiz</a></li>
+        <li><a href="https://arl3t.github.io/web2/" class="hover:text-white">LegacyHunt</a></li>
+        <li><a href="https://arl3t.github.io/web3/" class="hover:text-white">GAMR</a></li>
+        <li><a href="https://arl3t.github.io/web4/" class="hover:text-white">lgcr-attack</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <span>© 2026 Legacy Roots S.A. Todos los derechos reservados.</span>
+      <span>Detecta en el borde · correlaciona en el centro · gobierna de forma continua.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
